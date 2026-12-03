@@ -26,7 +26,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          ./gradlew --no-daemon testTemplatesDebugUnitTest testMediaDebugUnitTest assembleTemplatesRelease assembleMediaRelease 2>&1 | tee build.log
+          ./gradlew --no-daemon testTemplatesDebugUnitTest testMediaDebugUnitTest assembleTemplatesRelease assembleMediaRelease bundleTemplatesRelease 2>&1 | tee build.log
 
       # The errors as annotations, so they can be read without signing in.
       - name: Report errors
@@ -41,11 +41,12 @@ jobs:
         run: |
           cp app/build/outputs/apk/templates/release/app-templates-release.apk HomeyAuto-${{ github.run_number }}.apk
           cp app/build/outputs/apk/media/release/app-media-release.apk HomeyAutoMedia-${{ github.run_number }}.apk
+          cp app/build/outputs/bundle/templatesRelease/app-templates-release.aab HomeyAuto-${{ github.run_number }}.aab
 
       - uses: actions/upload-artifact@v4
         with:
           name: HomeyAuto-${{ github.run_number }}
-          path: HomeyAuto*-${{ github.run_number }}.apk
+          path: HomeyAuto*-${{ github.run_number }}.a*
 
       # Every build of main becomes a release: on the phone, open the repository's Releases and download the APK.
       - name: Publish a release
@@ -57,9 +58,12 @@ jobs:
           files: |
             HomeyAuto-${{ github.run_number }}.apk
             HomeyAutoMedia-${{ github.run_number }}.apk
+            HomeyAuto-${{ github.run_number }}.aab
           make_latest: true
           body: |
             - **HomeyAutoMedia-${{ github.run_number }}.apk**: works when installed by hand (Android Auto: "Unknown sources").
             - **HomeyAuto-${{ github.run_number }}.apk**: Android Auto's own controls; shown in the car only when installed from Google Play.
+
+            - **HomeyAuto-${{ github.run_number }}.aab**: the same as HomeyAuto, for uploading to Google Play.
 
             Download the APK on your phone and open it to install (or update). See the README.
