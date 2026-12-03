@@ -51,11 +51,13 @@ class CarScreensTest {
     fun setUp() {
         carContext = TestCarContext.createCarContext(ApplicationProvider.getApplicationContext())
         // As a car with tabs (Car App API 8) would say; the library sets this when the car connects.
-        val setLevel = generateSequence<Class<*>>(carContext.javaClass) { it.superclass }
-            .flatMap { it.declaredMethods.asSequence() }
-            .first { it.name == "setCarAppApiLevel" }
+        val methods = generateSequence<Class<*>>(carContext.javaClass) { it.superclass }.flatMap { it.declaredMethods.asSequence() }.toList()
+        val setLevel = methods.firstOrNull {
+            it.name.contains("ApiLevel", ignoreCase = true) && it.parameterTypes.size == 1 && it.parameterTypes[0] == Int::class.javaPrimitiveType
+        } ?: error("No way to set the API level: " + methods.filter { m -> m.parameterTypes.any { it == Int::class.javaPrimitiveType } }.joinToString { it.name })
         setLevel.isAccessible = true
         setLevel.invoke(carContext, 8)
+        assertEquals(8, carContext.carAppApiLevel)
         live = LiveDashboard(ServerStore(carContext), CoroutineScope(Dispatchers.Unconfined))
     }
 
