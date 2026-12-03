@@ -13,9 +13,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
@@ -33,9 +33,9 @@ jobs:
         if: failure()
         shell: bash
         run: |
-          grep -E "^e: |error:|FAILED|Exception|What went wrong|^> |expected|at io\.github" build.log | head -45 | while IFS= read -r line; do
-            echo "::error::${line//%/%25}"
-          done
+          # One annotation holds many lines (GitHub shows at most 10 per step).
+          errors=$( (grep -E "^e: |error:|FAILED|Exception|expected:|at io\.github" build.log; grep -A12 "What went wrong" build.log) | grep -v "^> Task" | head -80 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          echo "::error title=Build::${errors}"
 
       - name: Rename the APK
         run: cp app/build/outputs/apk/release/app-release.apk HomeyAuto-${{ github.run_number }}.apk
