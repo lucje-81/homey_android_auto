@@ -1,5 +1,6 @@
 package io.github.lucje81.homeyauto
 
+import androidx.car.app.HandshakeInfo
 import androidx.car.app.model.ListTemplate
 import androidx.car.app.model.MessageTemplate
 import androidx.car.app.model.PaneTemplate
@@ -51,12 +52,17 @@ class CarScreensTest {
     fun setUp() {
         carContext = TestCarContext.createCarContext(ApplicationProvider.getApplicationContext())
         // As a car with tabs (Car App API 8) would say; the library sets this when the car connects.
-        val methods = generateSequence<Class<*>>(carContext.javaClass) { it.superclass }.flatMap { it.declaredMethods.asSequence() }.toList()
-        val setLevel = methods.firstOrNull {
-            it.name.contains("ApiLevel", ignoreCase = true) && it.parameterTypes.size == 1 && it.parameterTypes[0] == Int::class.javaPrimitiveType
-        } ?: error("No way to set the API level: " + methods.filter { m -> m.parameterTypes.any { it == Int::class.javaPrimitiveType } }.joinToString { it.name })
-        setLevel.isAccessible = true
-        setLevel.invoke(carContext, 8)
+        val classes = generateSequence<Class<*>>(carContext.javaClass) { it.superclass }.toList()
+        val handshake = classes.flatMap { it.declaredMethods.asList() }.firstOrNull { it.name == "updateHandshakeInfo" }
+        if (handshake != null) {
+            handshake.isAccessible = true
+            handshake.invoke(carContext, HandshakeInfo("com.google.android.projection.gearhead", 8))
+        } else {
+            val field = classes.flatMap { it.declaredFields.asList() }
+                .first { it.name.contains("ApiLevel", ignoreCase = true) && it.type == Int::class.javaPrimitiveType }
+            field.isAccessible = true
+            field.setInt(carContext, 8)
+        }
         assertEquals(8, carContext.carAppApiLevel)
         live = LiveDashboard(ServerStore(carContext), CoroutineScope(Dispatchers.Unconfined))
     }
