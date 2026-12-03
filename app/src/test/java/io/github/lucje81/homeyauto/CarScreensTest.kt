@@ -116,7 +116,7 @@ class CarScreensTest {
 
     @Test
     fun longListGetsMore() {
-        ready(LONG)
+        ready(LONG, choices = 1)
         val screen = HomeScreen(carContext, live)
         val template = screen.onGetTemplate() as ListTemplate
         val rows = template.sectionedLists.flatMap { it.itemList.items }
