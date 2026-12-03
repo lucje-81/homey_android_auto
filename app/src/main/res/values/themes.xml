@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.HomeyAuto" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#2A7DE1</item>
+    </style>
+</resources>

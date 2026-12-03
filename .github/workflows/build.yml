@@ -1,0 +1,59 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Test and build the APK
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon testDebugUnitTest assembleRelease 2>&1 | tee build.log
+
+      # The errors as annotations, so they can be read without signing in.
+      - name: Report errors
+        if: failure()
+        shell: bash
+        run: |
+          grep -E "^e: |error:|FAILED|Exception|What went wrong|^> |expected|at io\.github" build.log | head -45 | while IFS= read -r line; do
+            echo "::error::${line//%/%25}"
+          done
+
+      - name: Rename the APK
+        run: cp app/build/outputs/apk/release/app-release.apk HomeyAuto-${{ github.run_number }}.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HomeyAuto-${{ github.run_number }}
+          path: HomeyAuto-${{ github.run_number }}.apk
+
+      # Every build of main becomes a release: on the phone, open the repository's Releases and download the APK.
+      - name: Publish a release
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.${{ github.run_number }}
+          name: Homey Auto 0.1.${{ github.run_number }}
+          files: HomeyAuto-${{ github.run_number }}.apk
+          make_latest: true
+          body: |
+            Download **HomeyAuto-${{ github.run_number }}.apk** on your phone and open it to install (or update).
+            See the README for linking a Homey and showing the app in Android Auto.

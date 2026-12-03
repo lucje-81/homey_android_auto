@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A house with a car's wheels: Homey in the car. 108dp canvas, artwork inside the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M54,30L30,50v26h14V62h20v14h14V50z" />
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M36,80a5,5 0,1 0,10 0a5,5 0,1 0,-10 0zM62,80a5,5 0,1 0,10 0a5,5 0,1 0,-10 0z" />
+</vector>
