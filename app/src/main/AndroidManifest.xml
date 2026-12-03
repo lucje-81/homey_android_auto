@@ -12,25 +12,6 @@
         android:theme="@style/Theme.HomeyAuto"
         android:usesCleartextTraffic="true">
 
-        <meta-data
-            android:name="com.google.android.gms.car.application"
-            android:resource="@xml/automotive_app_desc" />
-        <meta-data
-            android:name="androidx.car.app.minCarApiLevel"
-            android:value="1" />
-
-        <!-- The app in the car: an "Internet of Things" app built from Android Auto's templates. -->
-        <service
-            android:name=".car.HomeyCarAppService"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher"
-            android:label="@string/app_name">
-            <intent-filter>
-                <action android:name="androidx.car.app.CarAppService" />
-                <category android:name="androidx.car.app.category.IOT" />
-            </intent-filter>
-        </service>
-
         <!-- The app on the phone: link a Homey (also from the "Open in the Homey Auto app" link on the dashboard). -->
         <activity
             android:name=".phone.MainActivity"

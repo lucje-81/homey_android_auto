@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Homey Auto Media</string>
+    <string name="car_help">Deze versie doet zich in de auto voor als media-app: je dashboards zijn mappen, je apparaten \"nummers\", en een tik voert de actie uit. Zo komt ze ook zonder Play Store in de auto (één keer instellen):\n\n1. Open de instellingen van Android Auto op je gsm (Instellingen → Verbonden apparaten → Verbindingsvoorkeuren → Android Auto).\n2. Tik onderaan 10 keer op \"Versie\" tot de ontwikkelaarsinstellingen aan staan.\n3. Menu (⋮) rechtsboven → Instellingen voor ontwikkelaars → zet \"Onbekende bronnen\" aan.\n4. Terug in de instellingen van Android Auto → \"Launcher aanpassen\": vink de app aan.\n\nDaarna staat Homey Auto Media tussen je andere apps in de auto.</string>
+</resources>

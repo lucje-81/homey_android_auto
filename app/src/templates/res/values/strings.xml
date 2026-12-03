@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Homey Auto</string>
+    <string name="car_help">Deze versie gebruikt de bedieningsschermen van Android Auto (schakelaars, − en +). Android Auto toont ze alleen als de app uit Google Play komt; een interne test volstaat. Zelf geïnstalleerd verschijnt ze niet in de auto. Gebruik dan Homey Auto Media.</string>
+</resources>

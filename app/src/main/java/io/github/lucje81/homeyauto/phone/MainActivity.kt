@@ -15,6 +15,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import io.github.lucje81.homeyauto.R
 import io.github.lucje81.homeyauto.data.HomeyClient
 import io.github.lucje81.homeyauto.data.HomeyException
 import io.github.lucje81.homeyauto.data.Server
@@ -159,7 +160,7 @@ class MainActivity : AppCompatActivity() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(20), dp(24), dp(20), dp(32))
         }
-        column.addView(text("Homey Auto", bold = true, size = 28f))
+        column.addView(text(getString(R.string.app_name), bold = true, size = 28f))
         column.addView(text("Je Homey-dashboards in Android Auto. Welke dashboards in de auto komen, kies je in het webdashboard: dashboardmenu → \"Tonen in de auto-app\"."))
         column.addView(heading("Gekoppelde Homeys"))
         list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -169,16 +170,7 @@ class MainActivity : AppCompatActivity() {
             setOnClickListener { addByHand() }
         }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(12) })
         column.addView(heading("In de auto zetten"))
-        column.addView(
-            text(
-                "Deze app komt niet uit de Play Store, dus Android Auto verbergt hem tot je dat toelaat (één keer):\n\n" +
-                    "1. Open de instellingen van Android Auto op je gsm (Instellingen → Verbonden apparaten → Verbindingsvoorkeuren → Android Auto).\n" +
-                    "2. Tik onderaan 10 keer op \"Versie\" tot de ontwikkelaarsinstellingen aan staan.\n" +
-                    "3. Menu (⋮) rechtsboven → Instellingen voor ontwikkelaars → zet \"Onbekende bronnen\" aan.\n" +
-                    "4. Terug in de instellingen van Android Auto → \"Launcher aanpassen\": vink Homey Auto aan.\n\n" +
-                    "Daarna staat Homey Auto tussen je andere apps in de auto.",
-            ),
-        )
+        column.addView(text(getString(R.string.car_help)))
         return ScrollView(this).apply {
             fitsSystemWindows = true
             addView(column)
