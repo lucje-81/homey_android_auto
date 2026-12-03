@@ -14,10 +14,20 @@ alleen bedienen wat erop staat.
   https van buitenaf, bv. `https://luc-homey.ddns.net` en `https://luc-homeypro.ddns.net`.
 - Een Android-gsm met Android 8 of nieuwer en Android Auto.
 
+## Twee versies
+
+| | Homey Auto Media | Homey Auto |
+|---|---|---|
+| In de auto | als media-app: mappen en "nummers", een tik doet de actie | met de eigen bediening van Android Auto: schakelaars, − en +, bevestigingen |
+| Installeren | zelf (APK), met "Onbekende bronnen" in Android Auto | alleen via Google Play (een interne test volstaat) |
+
+Android Auto laat zelf geïnstalleerde apps alleen toe in enkele categorieën (zoals media); smart-home-apps moeten uit
+Google Play komen. Beide versies kunnen naast elkaar op de gsm staan.
+
 ## Installeren
 
 1. Open op je gsm de [laatste release](https://github.com/lucje-81/homey_android_auto/releases/latest) en download
-   `HomeyAuto-….apk`.
+   `HomeyAutoMedia-….apk` (of `HomeyAuto-….apk`, zie hierboven).
 2. Open het bestand. Android vraagt de eerste keer of je browser apps mag installeren: toestaan.
 3. Een nieuwere versie installeer je op dezelfde manier; die komt gewoon over de oude.
 
@@ -39,9 +49,20 @@ Apps die niet uit de Play Store komen, verbergt Android Auto tot je dat toelaat:
    Android Auto).
 2. Tik onderaan 10 keer op **Versie** tot de ontwikkelaarsinstellingen aan staan.
 3. Menu (⋮) rechtsboven → **Instellingen voor ontwikkelaars** → zet **Onbekende bronnen** aan.
-4. Terug in de instellingen van Android Auto → **Launcher aanpassen**: vink *Homey Auto* aan.
+4. Terug in de instellingen van Android Auto → **Launcher aanpassen**: vink *Homey Auto Media* aan.
 
-## In de auto
+Dit werkt alleen voor Homey Auto Media. Homey Auto verschijnt pas in de auto als hij uit Google Play komt.
+
+## In de auto (Homey Auto Media)
+
+- Je dashboards zijn de tabbladen bovenaan (met één dashboard: zijn kolommen), apparaten staan als "nummers" in de lijst,
+  met hun toestand eronder.
+- Een tik schakelt de garagepoort, een lamp of een stopcontact, of start een flow of mood.
+- Een apparaat met meer bediening is een map: dimstanden, thermostaat hoger/lager, modi.
+- Ontgrendelen en het alarm uitschakelen: twee keer tikken binnen zes seconden.
+- Op het afspeelscherm staan − en + (thermostaat) of aan/uit voor het laatst gebruikte apparaat.
+
+## In de auto (Homey Auto)
 
 - Elke kolom van je dashboard is een **tabblad** (hooguit 4); auto's met een oudere Android Auto tonen één lijst.
 - Een apparaat met alleen aan/uit (garagepoort, stopcontact) schakel je op de regel zelf. Met meer bediening (dimmen,
