@@ -34,7 +34,7 @@ jobs:
         shell: bash
         run: |
           # One annotation holds many lines (GitHub shows at most 10 per step).
-          errors=$( (grep -E "^e: |error:|FAILED|Exception|expected:|at io\.github" build.log; grep -A12 "What went wrong" build.log) | grep -v "^> Task" | head -80 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          errors=$( (grep -E -A2 "^e: |error:|FAILED|Exception|Error|expected:|at io\.github" build.log; grep -A12 "What went wrong" build.log) | grep -v "^> Task" | head -80 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
           echo "::error title=Build::${errors}"
 
       - name: Rename the APK
